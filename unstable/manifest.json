@@ -1,1 +1,21 @@
-[]
+[
+  {
+    "guid": "b9a809e8-36f4-48fe-a20f-4af9d4f263e1",
+    "name": "MCP Server",
+    "description": "Hosts an authenticated Model Context Protocol (MCP) server at /mcp on the main Jellyfin. All access requires an administrator API token.\n",
+    "overview": "Exposes a Model Context Protocol (MCP) server on the Jellyfin web server for AI assistants",
+    "owner": "Shadowghost",
+    "category": "General",
+    "versions": [
+      {
+        "version": "2026.6.25.1709",
+        "changelog": "",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://github.com/Shadowghost/jellyfin-plugin-mcp/releases/download/unstable-2026.06.25.1709-6902676/mcp-server_2026.6.25.1709.zip",
+        "checksum": "b4c1cd8233c24cd27db3395622ef3768",
+        "timestamp": "2026-06-25T17:09:41Z"
+      }
+    ],
+    "imageUrl": "https://raw.githubusercontent.com/Shadowghost/jellyfin-plugin-mcp/refs/heads/main/images/jellyfin-plugin-mcp.png"
+  }
+]
