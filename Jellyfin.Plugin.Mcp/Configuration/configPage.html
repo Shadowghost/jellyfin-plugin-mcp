@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MCP Server</title>
+</head>
+<body>
+    <div id="mcpConfigPage" data-role="page" class="page type-interior pluginConfigurationPage"
+         data-require="emby-input,emby-button,emby-checkbox">
+        <div data-role="content">
+            <div class="content-primary">
+                <form id="mcpConfigForm" style="margin: 0 auto; max-width: 44rem;">
+                    <h1>MCP Server</h1>
+                    <p class="fieldDescription" style="margin-bottom: 1.5rem;">
+                        Exposes a <a is="emby-linkbutton" class="button-link"
+                        href="https://modelcontextprotocol.io" target="_blank" rel="noopener">Model Context Protocol</a>
+                        server at <code>/mcp</code> on this Jellyfin server. The endpoint requires an
+                        administrator API key - create one under
+                        <strong>Dashboard &rarr; API Keys</strong>. Jellyfin uses its own token scheme
+                        (not OAuth Bearer): supply the key as an
+                        <code>Authorization: MediaBrowser Token="&lt;api-key&gt;"</code> header, or a
+                        <code>?api_key=&lt;api-key&gt;</code> query parameter on the URL.
+                    </p>
+
+                    <div class="checkboxContainer checkboxContainer-withDescription">
+                        <label>
+                            <input is="emby-checkbox" type="checkbox" id="EnableLibraryTools" />
+                            <span>Expose library tools</span>
+                        </label>
+                        <div class="fieldDescription checkboxFieldDescription">
+                            Search items, look up item details, and list libraries.
+                        </div>
+                    </div>
+
+                    <div class="checkboxContainer checkboxContainer-withDescription">
+                        <label>
+                            <input is="emby-checkbox" type="checkbox" id="EnableServerTools" />
+                            <span>Expose server tools</span>
+                        </label>
+                        <div class="fieldDescription checkboxFieldDescription">
+                            Read-only administration: server info, users, sessions, scheduled tasks,
+                            activity log, plugins, and devices.
+                        </div>
+                    </div>
+
+                    <div class="checkboxContainer checkboxContainer-withDescription">
+                        <label>
+                            <input is="emby-checkbox" type="checkbox" id="EnableWriteTools" />
+                            <span>Expose write tools</span>
+                        </label>
+                        <div class="fieldDescription checkboxFieldDescription">
+                            State-changing tools: mark played/favorite, set playback position,
+                            remote-control sessions, trigger library scans and metadata refreshes.
+                        </div>
+                    </div>
+
+                    <div class="inputContainer">
+                        <label class="inputLabel inputLabelUnfocused" for="DefaultPageSize">Default page size</label>
+                        <input is="emby-input" type="number" id="DefaultPageSize" min="1" max="1000" step="1" />
+                        <div class="fieldDescription">Page size used when a tool call does not request one.</div>
+                    </div>
+
+                    <div class="inputContainer">
+                        <label class="inputLabel inputLabelUnfocused" for="MaxPageSize">Maximum page size</label>
+                        <input is="emby-input" type="number" id="MaxPageSize" min="1" max="1000" step="1" />
+                        <div class="fieldDescription">Hard ceiling on items returned by any single tool call.</div>
+                    </div>
+
+                    <button is="emby-button" type="submit" class="raised button-submit block">
+                        <span>Save</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <script type="text/javascript">
+            (function () {
+                var pluginId = "b9a809e8-36f4-48fe-a20f-4af9d4f263e1";
+
+                function loadConfig() {
+                    return ApiClient.getPluginConfiguration(pluginId).then(function (config) {
+                        document.querySelector("#EnableLibraryTools").checked = config.EnableLibraryTools;
+                        document.querySelector("#EnableServerTools").checked = config.EnableServerTools;
+                        document.querySelector("#EnableWriteTools").checked = config.EnableWriteTools;
+                        document.querySelector("#DefaultPageSize").value = config.DefaultPageSize;
+                        document.querySelector("#MaxPageSize").value = config.MaxPageSize;
+                    });
+                }
+
+                document.querySelector("#mcpConfigPage").addEventListener("pageshow", function () {
+                    Dashboard.showLoadingMsg();
+                    loadConfig().then(function () {
+                        Dashboard.hideLoadingMsg();
+                    });
+                });
+
+                document.querySelector("#mcpConfigForm").addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    Dashboard.showLoadingMsg();
+                    ApiClient.getPluginConfiguration(pluginId).then(function (config) {
+                        config.EnableLibraryTools = document.querySelector("#EnableLibraryTools").checked;
+                        config.EnableServerTools = document.querySelector("#EnableServerTools").checked;
+                        config.EnableWriteTools = document.querySelector("#EnableWriteTools").checked;
+                        config.DefaultPageSize = parseInt(document.querySelector("#DefaultPageSize").value, 10);
+                        config.MaxPageSize = parseInt(document.querySelector("#MaxPageSize").value, 10);
+                        ApiClient.updatePluginConfiguration(pluginId, config).then(function (result) {
+                            Dashboard.processPluginConfigurationUpdateResult(result);
+                            // Re-read persisted config so the form reflects the saved state.
+                            loadConfig();
+                        });
+                    });
+                    return false;
+                });
+            })();
+        </script>
+    </div>
+</body>
+</html>

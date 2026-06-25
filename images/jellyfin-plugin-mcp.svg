@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <radialGradient id="bg" cx="0.32" cy="0.28" r="0.95">
+      <stop offset="0" stop-color="#2f2f2f"/>
+      <stop offset="1" stop-color="#111111"/>
+    </radialGradient>
+    <linearGradient id="eye" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#00A4DC"/>
+      <stop offset="1" stop-color="#AA5CC3"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+
+  <!-- Robot + MCP connection icon, left third -->
+  <g transform="translate(170,288) scale(1.0)">
+    <!-- MCP "context" nodes wired into the head -->
+    <g stroke="#ffffff" stroke-opacity="0.5" stroke-width="14" stroke-linecap="round" fill="#ffffff" fill-opacity="0.85">
+      <line x1="40" y1="250" x2="150" y2="250"/>
+      <line x1="40" y1="356" x2="150" y2="308"/>
+      <circle cx="26" cy="250" r="22"/>
+      <circle cx="26" cy="356" r="22"/>
+      <line x1="560" y1="250" x2="450" y2="250"/>
+      <line x1="560" y1="356" x2="450" y2="308"/>
+      <circle cx="574" cy="250" r="22"/>
+      <circle cx="574" cy="356" r="22"/>
+    </g>
+
+    <!-- Antenna -->
+    <rect x="288" y="36" width="24" height="84" rx="12" fill="#ffffff"/>
+    <circle cx="300" cy="20" r="32" fill="#ffffff"/>
+    <circle cx="300" cy="20" r="13" fill="url(#eye)"/>
+
+    <!-- Robot head -->
+    <rect x="138" y="108" width="324" height="282" rx="80" fill="#ffffff"/>
+
+    <!-- Eyes -->
+    <circle cx="234" cy="228" r="45" fill="url(#eye)"/>
+    <circle cx="366" cy="228" r="45" fill="url(#eye)"/>
+    <circle cx="220" cy="214" r="13" fill="#ffffff" opacity="0.92"/>
+    <circle cx="352" cy="214" r="13" fill="#ffffff" opacity="0.92"/>
+
+    <!-- Mouth: speaker-grille bars -->
+    <g fill="#9aa6c4">
+      <rect x="210" y="300" width="30" height="46" rx="15"/>
+      <rect x="255" y="300" width="30" height="46" rx="15"/>
+      <rect x="300" y="300" width="30" height="46" rx="15"/>
+      <rect x="345" y="300" width="30" height="46" rx="15"/>
+    </g>
+  </g>
+
+  <!-- Wordmark -->
+  <g fill="#ffffff" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-weight="800">
+    <text x="980" y="540" font-size="230" letter-spacing="2">MCP</text>
+    <text x="984" y="752" font-size="210" letter-spacing="1">Server</text>
+  </g>
+</svg>
