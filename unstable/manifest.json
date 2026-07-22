@@ -6,7 +6,16 @@
     "overview": "Exposes a Model Context Protocol (MCP) server on the Jellyfin web server for AI assistants",
     "owner": "Shadowghost",
     "category": "General",
+    "imageUrl": "https://raw.githubusercontent.com/Shadowghost/jellyfin-plugin-mcp/refs/heads/main/images/jellyfin-plugin-mcp.png",
     "versions": [
+      {
+        "version": "2026.7.22.728",
+        "changelog": "",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://github.com/Shadowghost/jellyfin-plugin-mcp/releases/download/unstable-2026.07.22.0728-2617351/mcp-server_2026.7.22.728.zip",
+        "checksum": "f45797fc57c16dd237b73f9e2d5529cd",
+        "timestamp": "2026-07-22T07:29:02Z"
+      },
       {
         "version": "2026.6.25.1709",
         "changelog": "",
@@ -15,7 +24,6 @@
         "checksum": "b4c1cd8233c24cd27db3395622ef3768",
         "timestamp": "2026-06-25T17:09:41Z"
       }
-    ],
-    "imageUrl": "https://raw.githubusercontent.com/Shadowghost/jellyfin-plugin-mcp/refs/heads/main/images/jellyfin-plugin-mcp.png"
+    ]
   }
 ]
