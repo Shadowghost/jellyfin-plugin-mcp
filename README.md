@@ -87,6 +87,11 @@ Tools are always registered; a disabled group's tools return a clear "disabled" 
 | `send_playstate_command` | Stop/Pause/Unpause/NextTrack/PreviousTrack/Seek/Rewind/FastForward a session. |
 | `send_message_to_session` | Display a message on a session's client. |
 | `play_item_on_session` | Start playback of an item on a session (casting). |
+| `send_general_command` | Send a general remote-control command (navigation, volume, mute, OSD, fullscreen, …) to a session. |
+| `set_session_volume` | Set a session's absolute output volume (0-100). |
+| `set_audio_stream_index` | Select the active audio stream on a session. |
+| `set_subtitle_stream_index` | Select the active subtitle stream on a session (-1 to disable). |
+| `display_content_on_session` | Navigate a session's client UI to an item's detail page (without playing). |
 | `trigger_library_scan` | Queue a scan of all libraries. |
 | `scan_library` | Scan a single library for new/changed media. |
 | `run_scheduled_task` | Run a scheduled task immediately by id. |
